@@ -1,4 +1,4 @@
-class virtual alkane (n: int) =
+class virtual alkane (n : int) =
   object (self)
     inherit Molecule_base.molecule
       ([|"Meth"; "Eth"; "Prop"; "But"; "Pent"; "Hex"; "Hept"; "Oct"; "Non"; "Dec";"Undec"; "Dodec"|].(n) ^ "ane")
