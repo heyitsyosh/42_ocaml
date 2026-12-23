@@ -1,19 +1,8 @@
 class virtual molecule (n : string) (a : Atom_base.atom list) =
   object (self)
-    val mutable formula_ = ""
-
     method name = n
-    method formula = formula_
 
-    method to_string =
-      "name: " ^ self#name ^ ", formula: " ^ self#formula
-
-    method equals : 'a. (<name : string; formula : string; ..> as 'a) -> bool =
-      fun other ->
-        self#name = other#name
-        && self#formula = other#formula
-
-    initializer
+    method formula =
       let sorted = List.fast_sort (fun x y -> String.compare (x#symbol) (y#symbol)) a in
       let to_hill_notation = function
       | [] -> ""
@@ -29,5 +18,13 @@ class virtual molecule (n : string) (a : Atom_base.atom list) =
         in
         loop 1 x xs
       in
-      formula_ <- to_hill_notation sorted
+      to_hill_notation sorted
+
+    method to_string =
+      "name: " ^ self#name ^ ", formula: " ^ self#formula
+
+    method equals : 'a. (<name : string; formula : string; ..> as 'a) -> bool =
+      fun other ->
+        self#name = other#name
+        && self#formula = other#formula
   end 
