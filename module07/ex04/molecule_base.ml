@@ -1,9 +1,9 @@
-class virtual molecule (n : string) (a : Atom_base.atom list) =
+class virtual molecule (name_ : string) (atoms : Atom_base.atom list) =
   object (self)
-    method name = n
+    method name = name_
 
     method get_grouped_atoms =
-      let sorted = List.fast_sort (fun x y -> String.compare (x#symbol) (y#symbol)) a in
+      let sorted = List.fast_sort (fun x y -> String.compare (x#symbol) (y#symbol)) atoms in
       let group_atoms = function
       | [] -> []
       | x :: xs ->

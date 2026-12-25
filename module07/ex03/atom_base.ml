@@ -1,8 +1,8 @@
-class virtual atom (n: string) (s: string) (an: int) =
+class virtual atom (name_ : string) (symbol_ : string) (atomic_number_ : int) =
   object (self)
-    method name = n
-    method symbol = s
-    method atomic_number = an
+    method name = name_
+    method symbol = symbol_
+    method atomic_number = atomic_number_
 
     method to_string =
       "name: " ^ self#name ^
@@ -14,4 +14,4 @@ class virtual atom (n: string) (s: string) (an: int) =
         self#name = other#name
         && self#symbol = other#symbol
         && self#atomic_number = other#atomic_number
-end
+  end
