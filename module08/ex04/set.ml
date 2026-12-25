@@ -56,15 +56,15 @@ let () =
     (print_set (Set.return 1));
   print_newline ();
 
-  test "union (∪)"
+  test "union"
     (print_set set1 ^ " ∪ " ^ print_set set2)
     (print_set (Set.union set1 set2));
 
-  test "inter (∩)"
+  test "intersection"
     (print_set set1 ^ " ∩ " ^ print_set set2)
     (print_set (Set.inter set1 set2));
 
-  test "diff (\\)"
+  test "difference"
     (print_set set1 ^ " \\ " ^ print_set set2)
     (print_set (Set.diff set1 set2));
   print_newline ();

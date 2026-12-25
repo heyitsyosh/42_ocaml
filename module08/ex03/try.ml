@@ -32,9 +32,9 @@ end
 (* ────── Tests ────── *)
 
 let show_monad = function
-  | Try.Success value -> print_endline ("\x1b[32m→ Success\x1b[0m \x1b[2m(" ^ value ^ ")\x1b[0m")
-  | Try.Failure (Failure msg) -> print_endline ("\x1b[31m→ Failure\x1b[0m \x1b[2m(" ^ msg ^ ")\x1b[0m")
-  | Try.Failure e -> print_endline ("\x1b[31m→ Failure\x1b[0m \x1b[2m(" ^ Printexc.to_string e ^ ")\x1b[0m")
+  | Try.Success value -> print_endline ("\027[1m→ Success\x1b[0m \x1b[2m(" ^ value ^ ")\x1b[0m")
+  | Try.Failure (Failure msg) -> print_endline ("\027[1m→ Failure\x1b[0m \x1b[2m(" ^ msg ^ ")\x1b[0m")
+  | Try.Failure e -> print_endline ("\027[1m→ Failure\x1b[0m \x1b[2m(" ^ Printexc.to_string e ^ ")\x1b[0m")
 
 let validate_password_length password =
   if String.length password >= 8 then Try.Success password
